@@ -1,3 +1,7 @@
+Date 2026-08-06
+Version 1.25.3 (unreleased)
+- Skip curl_close() on PHP 8.0+ to avoid PHP 8.5 deprecation notice
+
 Date 2026-06-02
 Version 1.25.2
 - Added getTemplates(), getTemplate(), and getTemplateAsZip() media methods

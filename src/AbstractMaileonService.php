@@ -315,20 +315,30 @@ abstract class AbstractMaileonService
         try {
             $result = new MaileonAPIResult($response, $curlSession, $this->throwException, $deserializationType);
             $this->printDebugInformation($curlSession, $result);
-            curl_close($curlSession);
+            $this->closeCurlSession($curlSession);
 
             return $result;
         } catch (MaileonAPIException $e) {
             if ($this->debug) {
                 $this->printDebugInformation($curlSession, null, $this->throwException ? null : $e);
             }
-            curl_close($curlSession);
+            $this->closeCurlSession($curlSession);
 
             if ($this->throwException) {
                 throw $e;
             }
 
             return null;
+        }
+    }
+
+    /**
+     * @param resource|\CurlHandle $curlSession
+     */
+    private function closeCurlSession($curlSession): void
+    {
+        if (PHP_VERSION_ID < 80000) {
+            curl_close($curlSession);
         }
     }
 
